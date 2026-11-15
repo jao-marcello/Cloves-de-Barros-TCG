@@ -1,19 +1,19 @@
 # ninja log v5
-66	5258	8153597865292649	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	19b2dc6710d3eb8
-2	6466	8153597878670009	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	cb40d3a4c8a7316e
-105	5742	8153597871020906	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	ef063200475c48b5
-92	6109	8153597875108324	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	5778fef3cc12ae92
-35	6091	8153597874508171	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	3f31519db4aa17b7
-51	6104	8153597874916166	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	b40973e9039b60c8
-80	6597	8153597879865714	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	5df9c9c03ef06879
-18	7387	8153597887607877	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	ab53844d34b08228
-7388	7777	8153597891835539	C:/Projetos/Cloves-de-Barros-TCG/Old Codex/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/2i1e3w93/obj/arm64-v8a/libgame.so	708181e67b0da086
-81	2332	8158541778088207	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	b40973e9039b60c8
 32	2384	8158541778647939	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	19b2dc6710d3eb8
-58	2400	8158541778803993	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	3f31519db4aa17b7
 93	2416	8158541778975247	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	ef063200475c48b5
 20	2527	8158541780081228	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	cb40d3a4c8a7316e
+58	2400	8158541778803993	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	3f31519db4aa17b7
 107	2682	8158541781669418	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	5778fef3cc12ae92
+81	2332	8158541778088207	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	b40973e9039b60c8
 69	2760	8158541782476240	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	5df9c9c03ef06879
 45	2913	8158541783907767	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	ab53844d34b08228
 2913	3196	8158541786814302	C:/Projetos/Cloves-de-Barros-TCG/Old Codex/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/2i1e3w93/obj/arm64-v8a/libgame.so	708181e67b0da086
+134	12256	8159271325229821	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	b40973e9039b60c8
+81	12260	8159271325305359	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	3f31519db4aa17b7
+115	12264	8159271325229821	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	19b2dc6710d3eb8
+172	12267	8159271325495040	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	ef063200475c48b5
+97	12278	8159271325618699	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	cb40d3a4c8a7316e
+154	12548	8159271328339882	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	5df9c9c03ef06879
+192	12624	8159271329080680	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	5778fef3cc12ae92
+47	12675	8159271329565106	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	ab53844d34b08228
+12675	13237	8159271335140973	C:/Projetos/Cloves-de-Barros-TCG/Old Codex/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/2i1e3w93/obj/arm64-v8a/libgame.so	708181e67b0da086
