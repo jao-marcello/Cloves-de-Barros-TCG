@@ -29,30 +29,28 @@ public class GrimorioManager : MonoBehaviour
 
     void Start()
     {
-        // Ao iniciar a batalha, puxa os dados do menu
-        if (sessaoAtual != null && sessaoAtual.deckEscolhido != null)
+        if (sessaoAtual != null && sessaoAtual.deckAtualDaRun.Count > 0)
         {
-            IniciarCampanha(sessaoAtual.deckEscolhido);
+            IniciarCampanha(sessaoAtual.deckAtualDaRun);
         }
         else
         {
-            Debug.LogError("Nenhum deck recebido! Inicie pela cena do Menu Principal.");
+            Debug.LogError("Run não inicializada! Inicie pelo Menu Principal.");
         }
     }
 
-    public void IniciarCampanha(DeckClassSO deckEscolhido)
+    public void IniciarCampanha(List<CartaSO> cartasDaRun)
     {
         // 1. Prepara o Baralho Principal
         deckDeBatalha.Clear(); 
-        foreach (CartaSO carta in deckEscolhido.classCards)
+        foreach (CartaSO carta in cartasDaRun)
         {
             deckDeBatalha.Add(carta);
         }
         EmbaralharDeck(deckDeBatalha); 
-
         GarantirCartaCustoUmNoTopo();
 
-        // 2. Prepara o Baralho de Sacrifício
+        // 2. Prepara o Baralho de Sacrifício (CONFIRA SE ESTE BLOCO ESTÁ AÍ)
         baralhoSacrificioAtual.Clear();
         if (deckSacrificioConfig != null)
         {
@@ -61,15 +59,21 @@ public class GrimorioManager : MonoBehaviour
                 baralhoSacrificioAtual.Add(carta);
             }
         }
+        else
+        {
+            Debug.LogWarning("Deck Sacrificio Config está vazio no Inspector do GrimorioManager!");
+        }
 
         AtualizarContadoresUI();
 
-        // Compra a mão inicial (Apenas do principal. Sacrifícios o jogador decide puxar depois)
+        // 3. Compra a mão inicial (1 de sacrifício + 3 principais)
+        ComprarCartaSacrificio(); 
         ComprarCartasIniciais(3); 
-        ComprarCartaSacrificio(); // Puxa a primeira carta de sacrifício automaticamente
-        jaComprouNesteTurno = false;
         
-        Debug.Log($"Campanha iniciada com o Grimório: {deckEscolhido.name}");
+        // Libera o jogador para comprar 1 carta no Turno 1
+        jaComprouNesteTurno = false; 
+
+        Debug.Log($"Campanha iniciada com o Grimório: {sessaoAtual.deckEscolhido.name}");
     }
 
     // Função genérica que embaralha qualquer baralho que você mandar pra ela

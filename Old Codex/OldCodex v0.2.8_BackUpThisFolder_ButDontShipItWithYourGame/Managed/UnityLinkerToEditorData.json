@@ -506,7 +506,8 @@
           {
             "name": "SpriteRenderer",
             "scenes": [
-              "Assets/Scenes/BattleScene.unity"
+              "Assets/Scenes/BattleScene.unity",
+              "Assets/Scenes/MainMenu.unity"
             ],
             "dependencyType": 0,
             "icon": null

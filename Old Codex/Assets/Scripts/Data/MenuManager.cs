@@ -79,7 +79,7 @@ public class MenuManager : MonoBehaviour
     {
         if (deckSelecionado != null)
         {
-            sessaoAtual.deckEscolhido = deckSelecionado;
+            sessaoAtual.IniciarNovaRun(deckSelecionado);
             SceneManager.LoadScene(indiceDaCena); // Carrega a cena de batalha
         }
     }

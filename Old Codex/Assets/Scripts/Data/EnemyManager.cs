@@ -16,7 +16,7 @@ public class EnemyManager : MonoBehaviour
 
     [Header("UI do Baralho")]
     public TextMeshProUGUI contadorCartasText;
-
+    public SessaoAtualSO sessaoAtual;
     public void AtualizarContadorUI()
     {
         if (contadorCartasText != null && currentDeck != null)
@@ -27,13 +27,17 @@ public class EnemyManager : MonoBehaviour
 
     void Start()
     {
-        // Copia as cartas da Classe Base para o baralho ativo da partida
+        if (sessaoAtual != null && sessaoAtual.ObterDeckInimigoAtual() != null)
+        {
+            enemyClass = sessaoAtual.ObterDeckInimigoAtual();
+        }
+
         if (enemyClass != null)
         {
             currentDeck = new List<CartaSO>(enemyClass.classCards);
         }
+        
         AtualizarContadorUI();
-
         PlayRandomCard();
     }
 

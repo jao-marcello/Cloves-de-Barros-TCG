@@ -42,6 +42,11 @@ public class BattleManager : MonoBehaviour
     public List<BoardSlot> playerSlots; 
     public List<BoardSlot> enemySlots;
 
+    [Header("Progressão e Recompensas")]
+        public SessaoAtualSO sessaoAtual;
+        public RewardManager rewardManager;
+        public TextMeshProUGUI textoVidasRunUI;
+
     void Awake()
     {
         Instance = this;
@@ -49,6 +54,13 @@ public class BattleManager : MonoBehaviour
 
     void Start()
     {
+        // Se for a 5ª luta (Chefe), aumenta o desafio!
+        if (sessaoAtual != null && sessaoAtual.EhBatalhaDeChefe())
+        {
+            vidaInimigo = 25; // Chefe mais resistente!
+            Debug.Log("⚠️ BATALHA DE CHEFE INICIADA!");
+        }
+
         AtualizarUI();
     }
 
@@ -89,17 +101,47 @@ public class BattleManager : MonoBehaviour
     private void FinalizarJogo(bool jogadorVenceu)
     {
         jogoFinalizado = true;
+
         if (jogadorVenceu)
         {
-            Debug.Log("🏆 VITÓRIA! O Horror Cósmico foi derrotado (por enquanto...)");
+            if (sessaoAtual.EhBatalhaDeChefe())
+            {
+                Debug.Log("👑 VOCÊ DERROTOU O CHEFE FINAL E VENCEU A CAMPANHA!");
+                StartCoroutine(TransitarParaMenu());
+            }
+            else
+            {
+                Debug.Log("🏆 Vitória! Escolha sua recompensa.");
+                if (rewardManager != null)
+                {
+                    rewardManager.AbrirTelaDeRecompensa();
+                }
+            }
         }
         else
         {
-            Debug.Log("💀 DERROTA! Sua mente sucumbiu à loucura...");
-        }
+            // O jogador perdeu a luta: desconta 1 das 2 vidas da campanha
+            sessaoAtual.vidasRestantes--;
+            AtualizarUI();
 
-        // Chama a rotina para esperar um pouco e voltar ao menu
-        StartCoroutine(TransitarParaMenu());
+            if (sessaoAtual.vidasRestantes > 0)
+            {
+                Debug.Log($"🕯️ Uma vela se apagou! Você ainda tem {sessaoAtual.vidasRestantes} vida. Tentando novamente...");
+                StartCoroutine(ReiniciarBatalhaAtual());
+            }
+            else
+            {
+                Debug.Log("💀 FIM DE JOGO! Todas as suas vidas acabaram.");
+                StartCoroutine(TransitarParaMenu());
+            }
+        }
+    }
+
+    private IEnumerator ReiniciarBatalhaAtual()
+    {
+        yield return new WaitForSeconds(3f);
+        // Recarrega a mesma cena sem avançar o indiceBatalhaAtual (tenta a luta de novo!)
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     private IEnumerator TransitarParaMenu()

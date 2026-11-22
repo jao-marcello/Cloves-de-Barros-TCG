@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 249635ff9ab83e84f9dfdf196824bd36, type: 3}
-  m_Name: OldOneClass
+  m_Name: OldOneDeck
   m_EditorClassIdentifier: Assembly-CSharp::DeckClasseSO
   className: OldOneClass
   classCards:

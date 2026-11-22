@@ -32,6 +32,7 @@ public class MainMenuManager : MonoBehaviour
     {
         if (sessaoAtual.deckEscolhido != null)
         {
+            sessaoAtual.IniciarNovaRun(sessaoAtual.deckEscolhido);
             SceneManager.LoadScene(indiceDaCenaBatalha); // Carrega a cena de batalha
         }
         else
