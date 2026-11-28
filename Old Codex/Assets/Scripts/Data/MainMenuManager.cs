@@ -11,8 +11,10 @@ public class MainMenuManager : MonoBehaviour
     public TextMeshProUGUI textoBotaoDeck; // Arraste o Texto que fica DENTRO do botão de Selecionar Deck
 
     [Header("Navegação")]
+    public int indiceDaCenaMenu = 0;
     public int indiceDaCenaBatalha = 1;
     public int indiceDaCenaDeck = 2; // Nome da nova cena que criaremos
+    public int indiceDaCenaTutorial = 3; // Nome da nova cena que criaremos
 
     void Start()
     {
@@ -24,6 +26,14 @@ public class MainMenuManager : MonoBehaviour
         else
         {
             textoBotaoDeck.text = "Escolher Deck";
+        }
+    }
+
+    public void BotaoMenu()
+    {
+        if (sessaoAtual != null && sessaoAtual.deckEscolhido != null)
+        {
+            SceneManager.LoadScene(indiceDaCenaMenu);
         }
     }
 
@@ -46,5 +56,19 @@ public class MainMenuManager : MonoBehaviour
     public void BotaoIrParaSelecao()
     {
         SceneManager.LoadScene(indiceDaCenaDeck); // Carrega a cena de seleção de deck
+    }
+
+    public void BotaoTutorial()
+    {
+        if (sessaoAtual != null)
+        {
+            SceneManager.LoadScene(indiceDaCenaTutorial); // Nome da nova cena que criaremos
+        }
+    }
+
+    public void BotaoSairDoJogo()
+    {
+        Debug.Log("Saindo do jogo...");
+        Application.Quit();
     }
 }

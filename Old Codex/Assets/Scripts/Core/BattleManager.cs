@@ -47,6 +47,13 @@ public class BattleManager : MonoBehaviour
         public RewardManager rewardManager;
         public TextMeshProUGUI textoVidasRunUI;
 
+    [Header("Indicadores Visuais de Turno")]
+    public GameObject cranioJogadorBrilhando; // Sprite/objeto superior do crânio de baixo
+    public GameObject cranioInimigoBrilhando; // Sprite/objeto superior do crânio de cima
+    public GameObject vinhetaTurnoInimigo;    // Opcional: deixe vazio por enquanto se não for usar agora
+    public GameObject vinhetaTurnoJogador;    // Opcional: deixe vazio por enquanto se não for usar agora
+    
+
     void Awake()
     {
         Instance = this;
@@ -54,16 +61,31 @@ public class BattleManager : MonoBehaviour
 
     void Start()
     {
-        // Se for a 5ª luta (Chefe), aumenta o desafio!
         if (sessaoAtual != null && sessaoAtual.EhBatalhaDeChefe())
         {
-            vidaInimigo = 25; // Chefe mais resistente!
+            vidaInimigo = 25;
             Debug.Log("⚠️ BATALHA DE CHEFE INICIADA!");
         }
 
         AtualizarUI();
+        AtualizarIndicadorDeTurno(); // Garante que o crânio do jogador comece aceso no Turno 1
     }
 
+    private void AtualizarIndicadorDeTurno()
+    {
+        if (cranioJogadorBrilhando != null)
+            cranioJogadorBrilhando.SetActive(turnoDoJogador);
+
+        if (cranioInimigoBrilhando != null)
+            cranioInimigoBrilhando.SetActive(!turnoDoJogador);
+
+        // Já deixa o gancho pronto para quando você quiser adicionar a vinheta
+        if (vinhetaTurnoJogador != null)
+            vinhetaTurnoJogador.SetActive(turnoDoJogador);
+
+        if (vinhetaTurnoInimigo != null)
+            vinhetaTurnoInimigo.SetActive(!turnoDoJogador);
+    }
     // --- FUNÇÕES DE RECURSOS E VIDA ---
     public void AdicionarSangue(int quantidade) { sangueAtual += quantidade; AtualizarUI(); }
     public void GastarSangue(int quantidade) { sangueAtual -= quantidade; AtualizarUI(); }
@@ -73,10 +95,11 @@ public class BattleManager : MonoBehaviour
 
     private void AtualizarUI()
     {
-        if (textoSangueUI != null) textoSangueUI.text = "Blood: " + sangueAtual;
-        if (textoManaUI != null) textoManaUI.text = "Sanity: " + manaAtual + "/" + manaMaxima;
-        if (textoVidaJogadorUI != null) textoVidaJogadorUI.text = "Vida: " + vidaJogador;
-        if (textoVidaInimigoUI != null) textoVidaInimigoUI.text = "Vida Inimigo: " + vidaInimigo;
+        if (textoSangueUI != null) textoSangueUI.text = sangueAtual.ToString();
+        if (textoManaUI != null) textoManaUI.text = manaAtual + "/" + manaMaxima;
+        if (textoVidaJogadorUI != null) textoVidaJogadorUI.text = vidaJogador.ToString();
+        if (textoVidaInimigoUI != null) textoVidaInimigoUI.text = vidaInimigo.ToString();
+        if (textoVidasRunUI != null && sessaoAtual != null) textoVidasRunUI.text = sessaoAtual.vidasRestantes.ToString();
     }
 
     // --- SISTEMA DE DANO DIRETO E GAME OVER ---
@@ -166,16 +189,17 @@ public class BattleManager : MonoBehaviour
     private IEnumerator RotinaDePassagemDeTurno()
     {
         turnoDoJogador = false; 
+        AtualizarIndicadorDeTurno(); // Apaga o crânio do jogador e acende o do inimigo
 
         // 1. Jogador ataca
         TestPlayerCombat();
         yield return new WaitForSeconds(1.5f); 
-        if (jogoFinalizado) yield break; // Para a corrotina se o inimigo morreu aqui
+        if (jogoFinalizado) yield break;
 
         // 2. Inimigo ataca
         TestEnemyCombat();
         yield return new WaitForSeconds(1.5f); 
-        if (jogoFinalizado) yield break; // Para a corrotina se o jogador morreu aqui
+        if (jogoFinalizado) yield break;
 
         // 3. Inimigo joga carta
         if (enemyManager != null) enemyManager.PlayRandomCard();
@@ -188,6 +212,7 @@ public class BattleManager : MonoBehaviour
     {
         turnoAtual++;
         turnoDoJogador = true;
+        AtualizarIndicadorDeTurno(); // Apaga o crânio do inimigo e acende o do jogador
 
         if (manaMaxima < limiteMana) manaMaxima++;
         manaAtual = manaMaxima;

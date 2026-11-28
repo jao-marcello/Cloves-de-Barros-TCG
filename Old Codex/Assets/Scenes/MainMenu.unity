@@ -167,6 +167,7 @@ MonoBehaviour:
   textoBotaoDeck: {fileID: 1159895285}
   indiceDaCenaBatalha: 1
   indiceDaCenaDeck: 2
+  indiceDaCenaTutorial: 3
 --- !u!1 &101921455
 GameObject:
   m_ObjectHideFlags: 0
@@ -348,7 +349,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 60210790}
         m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
-        m_MethodName: BotaoJogar
+        m_MethodName: BotaoTutorial
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1634,7 +1635,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 60210790}
         m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
-        m_MethodName: BotaoIrParaSelecao
+        m_MethodName: BotaoSairDoJogo
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1664,8 +1665,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 7228427573584015795, guid: dfdb3f91a6a070d45bf06c99cb1a805b, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
