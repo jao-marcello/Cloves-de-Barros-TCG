@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
 
@@ -9,8 +10,8 @@ public class BattleManager : MonoBehaviour
     public static BattleManager Instance;
 
     [Header("Gerenciadores Conectados")]
-    public EnemyManager enemyManager;       
-    public GrimorioManager grimorioManager; 
+    public EnemyManager enemyManager;
+    public GrimorioManager grimorioManager;
 
     [Header("Vida dos Jogadores")]
     public int vidaJogador = 15;
@@ -29,7 +30,8 @@ public class BattleManager : MonoBehaviour
     [Header("Recursos do Jogador")]
     public int sangueAtual = 0;
     public bool modoSacrificioAtivo = false;
-    
+    public GameObject objetoAdaga;
+
     public int manaAtual = 1;
     public int manaMaxima = 1;
     public int limiteMana = 5;
@@ -39,20 +41,27 @@ public class BattleManager : MonoBehaviour
     public TextMeshProUGUI textoManaUI;
 
     [Header("Board Configuration")]
-    public List<BoardSlot> playerSlots; 
+    public List<BoardSlot> playerSlots;
     public List<BoardSlot> enemySlots;
 
     [Header("Progressão e Recompensas")]
-        public SessaoAtualSO sessaoAtual;
-        public RewardManager rewardManager;
-        public TextMeshProUGUI textoVidasRunUI;
+    public SessaoAtualSO sessaoAtual;
+    public RewardManager rewardManager;
+    public TextMeshProUGUI textoVidasRunUI;
+    public TextMeshProUGUI textoContagemInimigosUI;
 
     [Header("Indicadores Visuais de Turno")]
     public GameObject cranioJogadorBrilhando; // Sprite/objeto superior do crânio de baixo
     public GameObject cranioInimigoBrilhando; // Sprite/objeto superior do crânio de cima
     public GameObject vinhetaTurnoInimigo;    // Opcional: deixe vazio por enquanto se não for usar agora
     public GameObject vinhetaTurnoJogador;    // Opcional: deixe vazio por enquanto se não for usar agora
-    
+
+    [Header("Visual do Inimigo / Chefe")]
+    public Image imagemInimigoUI;             // Arraste aqui se o retrato estiver no Canvas
+    public SpriteRenderer spriteInimigoCena;  // OU arraste aqui se o sprite estiver na mesa 3D
+    public Sprite spriteInimigoNormal;
+    public Sprite spriteBoss;
+
 
     void Awake()
     {
@@ -61,14 +70,32 @@ public class BattleManager : MonoBehaviour
 
     void Start()
     {
-        if (sessaoAtual != null && sessaoAtual.EhBatalhaDeChefe())
+        bool ehChefe = (sessaoAtual != null && sessaoAtual.EhBatalhaDeChefe());
+
+        if (ehChefe)
         {
-            vidaInimigo = 25;
+            vidaInimigo = 30;
             Debug.Log("⚠️ BATALHA DE CHEFE INICIADA!");
         }
 
         AtualizarUI();
         AtualizarIndicadorDeTurno(); // Garante que o crânio do jogador comece aceso no Turno 1
+        AtualizarVisualInimigo(ehChefe);
+    }
+
+    private void AtualizarVisualInimigo(bool ehChefe)
+    {
+        Sprite spriteEscolhido = ehChefe ? spriteBoss : spriteInimigoNormal;
+
+        if (spriteEscolhido == null) return;
+
+        // Troca o sprite se estiver usando UI (Image)
+        if (imagemInimigoUI != null)
+            imagemInimigoUI.sprite = spriteEscolhido;
+
+        // Troca o sprite se estiver usando objeto na cena (SpriteRenderer)
+        if (spriteInimigoCena != null)
+            spriteInimigoCena.sprite = spriteEscolhido;
     }
 
     private void AtualizarIndicadorDeTurno()
@@ -91,15 +118,43 @@ public class BattleManager : MonoBehaviour
     public void GastarSangue(int quantidade) { sangueAtual -= quantidade; AtualizarUI(); }
     public void GastarMana(int quantidade) { manaAtual -= quantidade; AtualizarUI(); }
 
-    public void ToggleModoSacrificio() { modoSacrificioAtivo = !modoSacrificioAtivo; }
+    public void ToggleModoSacrificio()
+    {
+        SetModoSacrificio(!modoSacrificioAtivo);
+    }
+
+    public void SetModoSacrificio(bool ativo)
+    {
+        modoSacrificioAtivo = ativo;
+
+        // Desativa a adaga na mesa enquanto o modo sacrifício estiver ativo (e reativa ao sair)
+        if (objetoAdaga != null)
+        {
+            objetoAdaga.SetActive(!modoSacrificioAtivo);
+        }
+    }
 
     private void AtualizarUI()
     {
         if (textoSangueUI != null) textoSangueUI.text = sangueAtual.ToString();
-        if (textoManaUI != null) textoManaUI.text = manaAtual + "/" + manaMaxima;
+        if (textoManaUI != null) textoManaUI.text = $"{manaAtual}/{manaMaxima}";
         if (textoVidaJogadorUI != null) textoVidaJogadorUI.text = vidaJogador.ToString();
         if (textoVidaInimigoUI != null) textoVidaInimigoUI.text = vidaInimigo.ToString();
-        if (textoVidasRunUI != null && sessaoAtual != null) textoVidasRunUI.text = sessaoAtual.vidasRestantes.ToString();
+
+        if (sessaoAtual != null)
+        {
+            if (textoVidasRunUI != null)
+                textoVidasRunUI.text = sessaoAtual.vidasRestantes.ToString();
+
+            if (textoContagemInimigosUI != null && sessaoAtual.encontrosDaCampanha != null)
+            {
+                int encontroAtual = sessaoAtual.indiceBatalhaAtual + 1;
+                int totalEncontros = sessaoAtual.encontrosDaCampanha.Count;
+
+                // Mostra "Inimigo: 1/5" até "Inimigo: 5/5" no Boss
+                textoContagemInimigosUI.text = $"Inimigo: {encontroAtual}/{totalEncontros}";
+            }
+        }
     }
 
     // --- SISTEMA DE DANO DIRETO E GAME OVER ---
@@ -108,7 +163,7 @@ public class BattleManager : MonoBehaviour
         vidaInimigo -= dano;
         AtualizarUI();
         Debug.Log($"Inimigo tomou {dano} de dano! Vida restante: {vidaInimigo}");
-        
+
         if (vidaInimigo <= 0) FinalizarJogo(true);
     }
 
@@ -117,7 +172,7 @@ public class BattleManager : MonoBehaviour
         vidaJogador -= dano;
         AtualizarUI();
         Debug.Log($"Jogador tomou {dano} de dano! Vida restante: {vidaJogador}");
-        
+
         if (vidaJogador <= 0) FinalizarJogo(false);
     }
 
@@ -170,8 +225,8 @@ public class BattleManager : MonoBehaviour
     private IEnumerator TransitarParaMenu()
     {
         // Espera 3 segundos para o jogador ver o golpe final e ler o Console
-        yield return new WaitForSeconds(3f); 
-        
+        yield return new WaitForSeconds(3f);
+
         // Carrega a cena do Menu Principal
         SceneManager.LoadScene(indiceCenaMenu);
     }
@@ -180,7 +235,7 @@ public class BattleManager : MonoBehaviour
     public void BotaoPassarTurno()
     {
         // Se o jogo acabou ou não for seu turno, o botão não faz nada
-        if (turnoDoJogador && !jogoFinalizado) 
+        if (turnoDoJogador && !jogoFinalizado)
         {
             StartCoroutine(RotinaDePassagemDeTurno());
         }
@@ -188,22 +243,22 @@ public class BattleManager : MonoBehaviour
 
     private IEnumerator RotinaDePassagemDeTurno()
     {
-        turnoDoJogador = false; 
+        turnoDoJogador = false;
         AtualizarIndicadorDeTurno(); // Apaga o crânio do jogador e acende o do inimigo
 
         // 1. Jogador ataca
         TestPlayerCombat();
-        yield return new WaitForSeconds(1.5f); 
+        yield return new WaitForSeconds(1.5f);
         if (jogoFinalizado) yield break;
 
         // 2. Inimigo ataca
         TestEnemyCombat();
-        yield return new WaitForSeconds(1.5f); 
+        yield return new WaitForSeconds(1.5f);
         if (jogoFinalizado) yield break;
 
         // 3. Inimigo joga carta
         if (enemyManager != null) enemyManager.PlayRandomCard();
-        yield return new WaitForSeconds(1f); 
+        yield return new WaitForSeconds(1f);
 
         IniciarNovoTurnoJogador();
     }
@@ -248,7 +303,7 @@ public class BattleManager : MonoBehaviour
                     else
                     {
                         // NOVO: Aplica o dano direto na vida do inimigo!
-                        CausarDanoAoInimigo(attacker.currentAttack); 
+                        CausarDanoAoInimigo(attacker.currentAttack);
                     }
                 }
             }
@@ -262,7 +317,7 @@ public class BattleManager : MonoBehaviour
         for (int i = 0; i < enemySlots.Count; i++)
         {
             BoardSlot eSlot = enemySlots[i];
-            BoardSlot pSlot = playerSlots[i]; 
+            BoardSlot pSlot = playerSlots[i];
 
             if (eSlot.isOccupied && eSlot.cardInSlot != null)
             {
@@ -280,7 +335,7 @@ public class BattleManager : MonoBehaviour
                     else
                     {
                         // NOVO: Aplica o dano direto na vida do jogador!
-                        CausarDanoAoJogador(attacker.currentAttack); 
+                        CausarDanoAoJogador(attacker.currentAttack);
                     }
                 }
             }

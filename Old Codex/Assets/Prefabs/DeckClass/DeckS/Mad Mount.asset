@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249635ff9ab83e84f9dfdf196824bd36, type: 3}
+  m_Name: Mad Mount
+  m_EditorClassIdentifier: Assembly-CSharp::DeckClassSO
+  className: Mad Mount
+  classCards:
+  - {fileID: 11400000, guid: d136709760cb3e94393ce61276a8bfac, type: 2}
+  - {fileID: 11400000, guid: d136709760cb3e94393ce61276a8bfac, type: 2}
+  - {fileID: 11400000, guid: ff6e9def17b2623499edc54a0e08c991, type: 2}
+  - {fileID: 11400000, guid: ff6e9def17b2623499edc54a0e08c991, type: 2}
+  - {fileID: 11400000, guid: 0016fc07ba310d4499495da71a51e63d, type: 2}
+  - {fileID: 11400000, guid: 0016fc07ba310d4499495da71a51e63d, type: 2}
+  - {fileID: 11400000, guid: 61ddfa09a19dd154bb04190823bdde02, type: 2}
+  - {fileID: 11400000, guid: 61ddfa09a19dd154bb04190823bdde02, type: 2}
+  - {fileID: 11400000, guid: da2de56bc5583594fb5e49b523800542, type: 2}

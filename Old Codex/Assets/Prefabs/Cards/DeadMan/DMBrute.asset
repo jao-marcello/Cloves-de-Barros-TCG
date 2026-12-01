@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eaac6f10779138f49b239b6ee45e52ca, type: 3}
   m_Name: DMBrute
   m_EditorClassIdentifier: Assembly-CSharp::CartaSO
-  idCarta: 
+  idCarta: 0002
   nome: 
   descricao: 
   arte: {fileID: 0}

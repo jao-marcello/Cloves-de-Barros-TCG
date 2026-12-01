@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249635ff9ab83e84f9dfdf196824bd36, type: 3}
+  m_Name: Innsmouth
+  m_EditorClassIdentifier: Assembly-CSharp::DeckClasseSO
+  className: Innsmouth
+  classCards:
+  - {fileID: 11400000, guid: d2411721a1bd25344b519cb92e8887d5, type: 2}
+  - {fileID: 11400000, guid: d2411721a1bd25344b519cb92e8887d5, type: 2}
+  - {fileID: 11400000, guid: b99971bd18032f6478d3ca00691449ba, type: 2}
+  - {fileID: 11400000, guid: b99971bd18032f6478d3ca00691449ba, type: 2}
+  - {fileID: 11400000, guid: 6bd67c176ac306240b3193b3d57fefb0, type: 2}
+  - {fileID: 11400000, guid: 6bd67c176ac306240b3193b3d57fefb0, type: 2}
+  - {fileID: 11400000, guid: 165bfe9a3ac45d540b6d150bc077792e, type: 2}
+  - {fileID: 11400000, guid: 165bfe9a3ac45d540b6d150bc077792e, type: 2}
+  - {fileID: 11400000, guid: 816ac3ca3d2c75f48a6aac1dcba7fa48, type: 2}

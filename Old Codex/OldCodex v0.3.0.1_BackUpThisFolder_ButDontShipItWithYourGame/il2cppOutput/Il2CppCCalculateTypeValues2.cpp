@@ -726,6 +726,7 @@ struct ShaderPropAnimator_t768B23A41FC3CFB5B3C2501C2411B4DEBA296906;
 struct SkewTextExample_t23E1D8362105119C600703D984514C02617441D1;
 struct Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99;
 struct SpriteAsset_t1D3CF1D9DC350A4690CB09DE228A8B59F2F02313;
+struct SpriteRenderer_t1DD7FE258F072E1FA87D6577BA27225892B8047B;
 struct StackOrderedAssemblyList_t57E870538D7E4DC7B2168FFB75368CE0C906AF97;
 struct Stopwatch_tA188A210449E22C07053A7D3014DD182C7369043;
 struct Stream_tF844051B786E8F7F4244DBD218D74E8617B9A2DE;
@@ -3464,18 +3465,18 @@ struct LightmapBakeState_tEABDE5BA70B24E59622DA384A0441FD45685DC2B  : public Run
 	uint32_t ___SampleIndex;
 	uint64_t ___TexelIndex;
 };
-struct U3CReiniciarBatalhaAtualU3Ed__38_t92122D2B281E959ADB3D3AC3824069489C047EF2  : public RuntimeObject
+struct U3CReiniciarBatalhaAtualU3Ed__46_t796CF4FD3972FFBF5ADE80C0EC91EE58BC4FDECB  : public RuntimeObject
 {
 	int32_t ___U3CU3E1__state;
 	RuntimeObject* ___U3CU3E2__current;
 };
-struct U3CRotinaDePassagemDeTurnoU3Ed__41_tB5D26897A71F5A6DBC390F6B0DF8DEEC51A8298C  : public RuntimeObject
+struct U3CRotinaDePassagemDeTurnoU3Ed__49_t2BC71C66D2B92FA3A08FCFD02C610263F96A8673  : public RuntimeObject
 {
 	int32_t ___U3CU3E1__state;
 	RuntimeObject* ___U3CU3E2__current;
 	BattleManager_t06A61FE1F2CFFA65BCA83410F329CC107AA36611* ___U3CU3E4__this;
 };
-struct U3CTransitarParaMenuU3Ed__39_t84F5476DDA180C75F036B77BFB953F45F74C20B5  : public RuntimeObject
+struct U3CTransitarParaMenuU3Ed__47_t3723E578A6FEFE6AF12B12D0079A4B2ABA98C82F  : public RuntimeObject
 {
 	int32_t ___U3CU3E1__state;
 	RuntimeObject* ___U3CU3E2__current;
@@ -22342,6 +22343,7 @@ struct BattleManager_t06A61FE1F2CFFA65BCA83410F329CC107AA36611  : public MonoBeh
 	int32_t ___indiceCenaMenu;
 	int32_t ___sangueAtual;
 	bool ___modoSacrificioAtivo;
+	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___objetoAdaga;
 	int32_t ___manaAtual;
 	int32_t ___manaMaxima;
 	int32_t ___limiteMana;
@@ -22352,10 +22354,15 @@ struct BattleManager_t06A61FE1F2CFFA65BCA83410F329CC107AA36611  : public MonoBeh
 	SessaoAtualSO_t083B4510078A2CDAA94504DF1E3756076B89917E* ___sessaoAtual;
 	RewardManager_t0055B226D57E8DAC0B6CE2DE2EFD20DDCC550A7E* ___rewardManager;
 	TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* ___textoVidasRunUI;
+	TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* ___textoContagemInimigosUI;
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___cranioJogadorBrilhando;
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___cranioInimigoBrilhando;
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___vinhetaTurnoInimigo;
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___vinhetaTurnoJogador;
+	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* ___imagemInimigoUI;
+	SpriteRenderer_t1DD7FE258F072E1FA87D6577BA27225892B8047B* ___spriteInimigoCena;
+	Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* ___spriteInimigoNormal;
+	Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* ___spriteBoss;
 };
 struct Benchmark01_t5B476C61575B5B6B64FA318EE0B32114E702DD5D  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
 {
@@ -22469,11 +22476,15 @@ struct ChatController_t21BE953E1D5ADF0BA9F3B03C205203CADDC64C15  : public MonoBe
 struct DeckSelectionManager_t27D9AF32707926E92EE132A58B613DA1C16A9F2D  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
 {
 	SessaoAtualSO_t083B4510078A2CDAA94504DF1E3756076B89917E* ___sessaoAtual;
-	int32_t ___indiceCenaMenuPrincipal;
 	List_1_tC47FF5E160617F232408D216D44F5889E49E9363* ___decksDisponiveis;
+	String_t* ___nomeCenaMenu;
 	TMP_Dropdown_t73B37BFDA0D005451C7B750938AFB1748E5EA504* ___dropdownDecks;
-	TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* ___textoPreview;
-	DeckClassSO_tC0D90B4A13D40CA60EF503BB50EBD34B48F11F72* ___deckSelecionado;
+	TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* ___nomeDeckText;
+	TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* ___descricaoDeckText;
+	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___prefabCarta3D;
+	List_1_t991BBC5A1D51F59A450367DF944DAA207F22D06D* ___slotsPreview3D;
+	int32_t ___indiceAtual;
+	List_1_tB951CE80B58D1BF9650862451D8DAD8C231F207B* ___cartasInstanciadas;
 };
 struct DropdownSample_tCE5EBEBD2E880BDC4DF110CCD08388269E021100  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
 {
@@ -27412,11 +27423,11 @@ const Il2CppTypeDefinitionSizes g_typeDefinitionSize11909 = { sizeof(U3CPrivateI
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize11910;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize11910 = { sizeof(U3CModuleU3E_tBB65183F1134474D09FF49B95625D25472B9BA8B), -1, 0, 0 };
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize11911;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize11911 = { sizeof(U3CReiniciarBatalhaAtualU3Ed__38_t92122D2B281E959ADB3D3AC3824069489C047EF2), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize11911 = { sizeof(U3CReiniciarBatalhaAtualU3Ed__46_t796CF4FD3972FFBF5ADE80C0EC91EE58BC4FDECB), -1, 0, 0 };
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize11912;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize11912 = { sizeof(U3CRotinaDePassagemDeTurnoU3Ed__41_tB5D26897A71F5A6DBC390F6B0DF8DEEC51A8298C), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize11912 = { sizeof(U3CRotinaDePassagemDeTurnoU3Ed__49_t2BC71C66D2B92FA3A08FCFD02C610263F96A8673), -1, 0, 0 };
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize11913;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize11913 = { sizeof(U3CTransitarParaMenuU3Ed__39_t84F5476DDA180C75F036B77BFB953F45F74C20B5), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize11913 = { sizeof(U3CTransitarParaMenuU3Ed__47_t3723E578A6FEFE6AF12B12D0079A4B2ABA98C82F), -1, 0, 0 };
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize11914;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize11914 = { sizeof(BattleManager_t06A61FE1F2CFFA65BCA83410F329CC107AA36611), -1, sizeof(BattleManager_t06A61FE1F2CFFA65BCA83410F329CC107AA36611_StaticFields), 0 };
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize11915;

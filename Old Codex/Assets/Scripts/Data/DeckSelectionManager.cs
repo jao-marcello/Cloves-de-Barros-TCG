@@ -5,73 +5,120 @@ using TMPro;
 
 public class DeckSelectionManager : MonoBehaviour
 {
-    [Header("Dados Globais")]
+    [Header("Dados da Sessão e Decks")]
     public SessaoAtualSO sessaoAtual;
-    public int indiceCenaMenuPrincipal = 0; // Índice exato da cena do menu
+    public List<DeckClassSO> decksDisponiveis;
+    public string nomeCenaMenu = "MainMenu";
 
-    [Header("Lista de Grimórios Prontos")]
-    public List<DeckClassSO> decksDisponiveis; 
+    [Header("UI de Seleção")]
+    public TMP_Dropdown dropdownDecks;        // Arraste o seu Dropdown aqui
+    public TextMeshProUGUI nomeDeckText;
+    public TextMeshProUGUI descricaoDeckText;
 
-    [Header("UI da Seleção")]
-    public TMP_Dropdown dropdownDecks;
-    public TextMeshProUGUI textoPreview;
+    [Header("Preview 3D das Cartas (Grade 3x3)")]
+    public GameObject prefabCarta3D;
+    public List<Transform> slotsPreview3D;
 
-    private DeckClassSO deckSelecionado;
+    private int indiceAtual = 0;
+    private List<GameObject> cartasInstanciadas = new List<GameObject>();
 
     void Start()
     {
-        ConfigurarDropdown();
+        if (decksDisponiveis != null && decksDisponiveis.Count > 0)
+        {
+            if (sessaoAtual != null && sessaoAtual.deckEscolhido != null)
+            {
+                int indexSalvo = decksDisponiveis.IndexOf(sessaoAtual.deckEscolhido);
+                if (indexSalvo >= 0) indiceAtual = indexSalvo;
+            }
+
+            ConfigurarDropdown();
+            ExibirDeck(indiceAtual);
+        }
     }
 
     private void ConfigurarDropdown()
     {
-        if (dropdownDecks == null || decksDisponiveis.Count == 0) return;
+        if (dropdownDecks == null) return;
 
         dropdownDecks.ClearOptions();
         List<string> nomesDecks = new List<string>();
-        
+
         foreach (DeckClassSO deck in decksDisponiveis)
         {
-            nomesDecks.Add(deck.name); 
+            nomesDecks.Add(deck != null ? deck.name : "Grimório");
         }
 
         dropdownDecks.AddOptions(nomesDecks);
-        dropdownDecks.onValueChanged.AddListener(AoMudarDeck);
-        AoMudarDeck(0);
+        dropdownDecks.SetValueWithoutNotify(indiceAtual);
+
+        // Garante que o evento de troca esteja conectado via código
+        dropdownDecks.onValueChanged.RemoveListener(ExibirDeck);
+        dropdownDecks.onValueChanged.AddListener(ExibirDeck);
     }
 
-    public void AoMudarDeck(int index)
+    public void ProximoDeck()
     {
-        deckSelecionado = decksDisponiveis[index];
-        AtualizarPreview();
+        if (decksDisponiveis.Count == 0) return;
+        indiceAtual = (indiceAtual + 1) % decksDisponiveis.Count;
+        ExibirDeck(indiceAtual);
     }
 
-    private void AtualizarPreview()
+    public void DeckAnterior()
     {
-        if (textoPreview == null || deckSelecionado == null) return;
+        if (decksDisponiveis.Count == 0) return;
+        indiceAtual = (indiceAtual - 1 + decksDisponiveis.Count) % decksDisponiveis.Count;
+        ExibirDeck(indiceAtual);
+    }
 
-        string preview = $"<b>Grimório: {deckSelecionado.name}</b>\n\nCartas neste baralho:\n";
-        
-        // Substitua ".classCards" caso sua lista no DeckClassSO tenha outro nome
-        foreach (CartaSO carta in deckSelecionado.classCards) 
+    public void ExibirDeck(int indice)
+    {
+        if (indice < 0 || indice >= decksDisponiveis.Count) return;
+
+        indiceAtual = indice;
+        DeckClassSO deck = decksDisponiveis[indice];
+
+        // Sincroniza o visual do Dropdown caso a troca tenha sido feita por setas
+        if (dropdownDecks != null && dropdownDecks.value != indice)
         {
-            preview += $"- {carta.name}\n"; 
+            dropdownDecks.SetValueWithoutNotify(indice);
         }
 
-        textoPreview.text = preview;
+        if (nomeDeckText != null) nomeDeckText.text = deck.name;
+        if (sessaoAtual != null) sessaoAtual.deckEscolhido = deck;
+
+        LimparPreviewAnterior();
+
+        int limite = Mathf.Min(deck.classCards.Count, slotsPreview3D.Count);
+
+        for (int i = 0; i < limite; i++)
+        {
+            Transform pontoSpawn = slotsPreview3D[i];
+            if (pontoSpawn == null) continue;
+
+            GameObject novaCarta = Instantiate(prefabCarta3D, pontoSpawn.position, pontoSpawn.rotation, pontoSpawn);
+
+            CardDisplay display = novaCarta.GetComponentInChildren<CardDisplay>();
+            if (display != null)
+            {
+                display.CarregarCarta(deck.classCards[i]);
+            }
+
+            cartasInstanciadas.Add(novaCarta);
+        }
     }
 
-    // Conecte esta função no botão de "Confirmar e Voltar"
-    public void BotaoConfirmarSelecao()
+    private void LimparPreviewAnterior()
     {
-        if (deckSelecionado != null)
+        foreach (GameObject carta in cartasInstanciadas)
         {
-            // Salva a escolha no nosso pendrive global!
-            sessaoAtual.deckEscolhido = deckSelecionado;
-            
-            // Volta para a cena do menu inicial
-            SceneManager.LoadScene(indiceCenaMenuPrincipal
-            );
+            if (carta != null) Destroy(carta);
         }
+        cartasInstanciadas.Clear();
+    }
+
+    public void ConfirmarEVoltar()
+    {
+        SceneManager.LoadScene(nomeCenaMenu);
     }
 }

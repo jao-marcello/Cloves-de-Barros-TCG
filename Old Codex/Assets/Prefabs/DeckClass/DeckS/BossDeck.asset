@@ -12,17 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 249635ff9ab83e84f9dfdf196824bd36, type: 3}
   m_Name: BossDeck
   m_EditorClassIdentifier: Assembly-CSharp::DeckClassSO
-  className: 
+  className: Necronomicon
   classCards:
-  - {fileID: 11400000, guid: fa5e5fccbe70bf04b9b947b57881df41, type: 2}
-  - {fileID: 11400000, guid: 6791788da96d8e04c8ea1078cf45fa95, type: 2}
-  - {fileID: 11400000, guid: 7923cce5ffcf12b479a84ba3ca48bc6f, type: 2}
-  - {fileID: 11400000, guid: d88b1afc3c3a91d48ab0083896f85ddb, type: 2}
-  - {fileID: 11400000, guid: b6319dee238eed64e927fbb8b6143d63, type: 2}
-  - {fileID: 11400000, guid: 2f5a079a683885c4eb403946dcbf5026, type: 2}
-  - {fileID: 11400000, guid: 49b9bf26f34cd6e4e9b50b0c9ac52dbd, type: 2}
-  - {fileID: 11400000, guid: f5914b22046636642b751d8814e40628, type: 2}
-  - {fileID: 11400000, guid: b32d987dac318f14e80ac13ae8da9fa6, type: 2}
-  - {fileID: 11400000, guid: 2839bf579d5d6ef4ab8b99624168da3f, type: 2}
-  - {fileID: 11400000, guid: 308a33e6b904fcb43a977d561f5aaf71, type: 2}
-  - {fileID: 11400000, guid: 03d80729a3b058243ab5137763e4c19f, type: 2}
+  - {fileID: 11400000, guid: 154475177586ae7488307711d62790e4, type: 2}
+  - {fileID: 11400000, guid: 1a9c599ca91f165448164ad87667137d, type: 2}
+  - {fileID: 11400000, guid: 8646c037155660140aa14b37cac8b6bd, type: 2}
+  - {fileID: 11400000, guid: 485c1a8b4f93d614783f7be16a4ae7f1, type: 2}
+  - {fileID: 11400000, guid: d136709760cb3e94393ce61276a8bfac, type: 2}
+  - {fileID: 11400000, guid: 1aef29430494b50489dbeed1ff9a618a, type: 2}
+  - {fileID: 11400000, guid: 4017afe03f1762a42836457cdf78d718, type: 2}
+  - {fileID: 11400000, guid: 6bd67c176ac306240b3193b3d57fefb0, type: 2}
+  - {fileID: 11400000, guid: 165bfe9a3ac45d540b6d150bc077792e, type: 2}
+  - {fileID: 11400000, guid: 816ac3ca3d2c75f48a6aac1dcba7fa48, type: 2}
+  - {fileID: 11400000, guid: 6bd67c176ac306240b3193b3d57fefb0, type: 2}
+  - {fileID: 11400000, guid: 61ddfa09a19dd154bb04190823bdde02, type: 2}
+  - {fileID: 11400000, guid: da2de56bc5583594fb5e49b523800542, type: 2}
+  - {fileID: 11400000, guid: 363ae09465915e448aeaac44ff34abaa, type: 2}

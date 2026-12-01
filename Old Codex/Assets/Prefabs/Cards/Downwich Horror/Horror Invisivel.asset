@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaac6f10779138f49b239b6ee45e52ca, type: 3}
+  m_Name: Horror Invisivel
+  m_EditorClassIdentifier: Assembly-CSharp::CartaSO
+  idCarta: 0014
+  nome: Horror Invisivel
+  descricao: 
+  arte: {fileID: 5713249898819825150, guid: ad4cbaf598636a1429909814f5db54c0, type: 3}
+  custoMana: 3
+  custoSangue: 4
+  atPoints: 4
+  lfPoints: 7
+  isSpecial: 0
+  levelInvoc: 0
+  levelEvolution: 0
+  specialization: 
+  abilities: 

@@ -80,6 +80,8 @@ public class CardBattler : MonoBehaviour
         
         // Gera 1 de sangue para o jogador
         BattleManager.Instance.AdicionarSangue(1); 
+
+        BattleManager.Instance.SetModoSacrificio(false);
         
         // Opcional: Adicione um efeito visual de sangue/fumaça aqui futuramente
         

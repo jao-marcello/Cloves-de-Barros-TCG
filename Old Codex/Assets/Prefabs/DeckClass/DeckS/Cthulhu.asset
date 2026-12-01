@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249635ff9ab83e84f9dfdf196824bd36, type: 3}
+  m_Name: Cthulhu
+  m_EditorClassIdentifier: Assembly-CSharp::DeckClassSO
+  className: 
+  classCards:
+  - {fileID: 11400000, guid: 154475177586ae7488307711d62790e4, type: 2}
+  - {fileID: 11400000, guid: 154475177586ae7488307711d62790e4, type: 2}
+  - {fileID: 11400000, guid: 1a9c599ca91f165448164ad87667137d, type: 2}
+  - {fileID: 11400000, guid: 1a9c599ca91f165448164ad87667137d, type: 2}
+  - {fileID: 11400000, guid: 1aef29430494b50489dbeed1ff9a618a, type: 2}
+  - {fileID: 11400000, guid: 1aef29430494b50489dbeed1ff9a618a, type: 2}
+  - {fileID: 11400000, guid: 4017afe03f1762a42836457cdf78d718, type: 2}
+  - {fileID: 11400000, guid: 4017afe03f1762a42836457cdf78d718, type: 2}
+  - {fileID: 11400000, guid: 363ae09465915e448aeaac44ff34abaa, type: 2}
