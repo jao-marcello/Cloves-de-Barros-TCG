@@ -62,6 +62,10 @@ public class BattleManager : MonoBehaviour
     public Sprite spriteInimigoNormal;
     public Sprite spriteBoss;
 
+    [Header("Telas de Fim de Campanha")] // <-- ADICIONE ESTE BLOCO
+    public GameObject painelVitoriaFinal;
+    public GameObject painelDerrotaFinal;
+
 
     void Awake()
     {
@@ -182,10 +186,11 @@ public class BattleManager : MonoBehaviour
 
         if (jogadorVenceu)
         {
-            if (sessaoAtual.EhBatalhaDeChefe())
+            if (sessaoAtual != null && sessaoAtual.EhBatalhaDeChefe())
             {
                 Debug.Log("👑 VOCÊ DERROTOU O CHEFE FINAL E VENCEU A CAMPANHA!");
-                StartCoroutine(TransitarParaMenu());
+                if (AudioManager.Instance != null) AudioManager.Instance.TocarMusicaRecompensa();
+                if (painelVitoriaFinal != null) painelVitoriaFinal.SetActive(true); // <-- ATUALIZADO
             }
             else
             {
@@ -210,7 +215,7 @@ public class BattleManager : MonoBehaviour
             else
             {
                 Debug.Log("💀 FIM DE JOGO! Todas as suas vidas acabaram.");
-                StartCoroutine(TransitarParaMenu());
+                if (painelDerrotaFinal != null) painelDerrotaFinal.SetActive(true); // <-- ATUALIZADO
             }
         }
     }
@@ -222,13 +227,20 @@ public class BattleManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    private IEnumerator TransitarParaMenu()
+    // --- BOTÕES DAS TELAS DE VITÓRIA E DERROTA --- // <-- NOVO BLOCO
+    public void BotaoVoltarAoMenu()
     {
-        // Espera 3 segundos para o jogador ver o golpe final e ler o Console
-        yield return new WaitForSeconds(3f);
-
-        // Carrega a cena do Menu Principal
         SceneManager.LoadScene(indiceCenaMenu);
+    }
+
+    public void BotaoRecomecarPartida()
+    {
+        if (sessaoAtual != null)
+        {
+            sessaoAtual.IniciarNovaRun(sessaoAtual.deckEscolhido);
+        }
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     // --- SISTEMA DE TURNOS ---
@@ -237,6 +249,7 @@ public class BattleManager : MonoBehaviour
         // Se o jogo acabou ou não for seu turno, o botão não faz nada
         if (turnoDoJogador && !jogoFinalizado)
         {
+            if (AudioManager.Instance != null) AudioManager.Instance.TocarSino();
             StartCoroutine(RotinaDePassagemDeTurno());
         }
     }

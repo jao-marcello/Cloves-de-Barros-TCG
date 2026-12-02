@@ -54,6 +54,8 @@ public class CardBattler : MonoBehaviour
     
     public void TakeDamage(int damageAmount)
     {
+
+        if (AudioManager.Instance != null) AudioManager.Instance.TocarDano();
         currentHealth -= damageAmount;
         Debug.Log($"{baseData.name} tomou {damageAmount} de dano! Vida restante: {currentHealth}");
         
@@ -80,6 +82,7 @@ public class CardBattler : MonoBehaviour
         
         // Gera 1 de sangue para o jogador
         BattleManager.Instance.AdicionarSangue(1); 
+        if (AudioManager.Instance != null) AudioManager.Instance.TocarSacrificio();
 
         BattleManager.Instance.SetModoSacrificio(false);
         

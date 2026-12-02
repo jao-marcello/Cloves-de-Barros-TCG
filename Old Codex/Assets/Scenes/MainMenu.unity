@@ -169,6 +169,7 @@ MonoBehaviour:
   indiceDaCenaBatalha: 1
   indiceDaCenaDeck: 2
   indiceDaCenaTutorial: 3
+  indiceDaConfig: 4
 --- !u!1 &101921455
 GameObject:
   m_ObjectHideFlags: 0
@@ -1258,7 +1259,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 60210790}
         m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
-        m_MethodName: BotaoIrParaSelecao
+        m_MethodName: BotaoConfig
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1353,7 +1354,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.25
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1450,7 +1451,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.7
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -1551,9 +1552,9 @@ MonoBehaviour:
   musicaMenus: {fileID: 8300000, guid: 3ed729ca4c3bc4646bf5047b21cf16e2, type: 3}
   musicaBatalha: {fileID: 8300000, guid: 9d29cf64da6659c4ca4a3dbd7872461e, type: 3}
   musicaRecompensa: {fileID: 8300000, guid: 8adb8a94d7c73294d8fba2bdfaf31435, type: 3}
-  sfxSinoTurno: {fileID: 0}
+  sfxSinoTurno: {fileID: 8300000, guid: 5194098888c351c44a98909ba0f12194, type: 3}
   sfxSacrificio: {fileID: 0}
-  sfxJogarCarta: {fileID: 0}
+  sfxJogarCarta: {fileID: 8300000, guid: b61a3f81a047bab449750d0a0cb235ea, type: 3}
   sfxDano: {fileID: 0}
   nomeCenaBatalha: BattleScene
 --- !u!1 &1159895283

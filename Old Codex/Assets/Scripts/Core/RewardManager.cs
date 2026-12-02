@@ -17,6 +17,7 @@ public class RewardManager : MonoBehaviour
     {
         painelRecompensa.SetActive(true);
         cartasSorteadas.Clear();
+        if (AudioManager.Instance != null) AudioManager.Instance.TocarMusicaRecompensa();
 
         // Cria uma cópia temporária do pool para não sortear cartas repetidas na mesma tela
         List<CartaSO> poolDisponivel = new List<CartaSO>(sessaoAtual.poolDeRecompensas);

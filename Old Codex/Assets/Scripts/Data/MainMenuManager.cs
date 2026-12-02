@@ -15,17 +15,18 @@ public class MainMenuManager : MonoBehaviour
     public int indiceDaCenaBatalha = 1;
     public int indiceDaCenaDeck = 2; // Nome da nova cena que criaremos
     public int indiceDaCenaTutorial = 3; // Nome da nova cena que criaremos
+    public int indiceDaConfig = 4; // Nome da nova cena que criaremos
 
     void Start()
     {
         // Quando o Menu abre, ele checa se o jogador já escolheu um deck lá na outra cena
         if (sessaoAtual != null && sessaoAtual.deckEscolhido != null)
         {
-            textoBotaoDeck.text = "Deck: " + sessaoAtual.deckEscolhido.name;
+            textoBotaoDeck.text = "Grimorio: " + sessaoAtual.deckEscolhido.name;
         }
         else
         {
-            textoBotaoDeck.text = "Escolher Deck";
+            textoBotaoDeck.text = "Escolher Grimorio";
         }
     }
 
@@ -63,6 +64,14 @@ public class MainMenuManager : MonoBehaviour
         if (sessaoAtual != null)
         {
             SceneManager.LoadScene(indiceDaCenaTutorial); // Nome da nova cena que criaremos
+        }
+    }
+
+    public void BotaoConfig()
+    {
+        if (sessaoAtual != null)
+        {
+            SceneManager.LoadScene(indiceDaConfig); // Nome da nova cena que criaremos
         }
     }
 
